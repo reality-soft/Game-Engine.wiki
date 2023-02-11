@@ -12,7 +12,7 @@
 - 데이터 파일 로딩 및 저장 예시
 ```c++
     // 데이터들이 저장되어 있는 폴더 지정
-    DATA->Init("D:/Contents/Data"); 
+    DATA->Init("D:/Data"); 
 
     // 파일명을 통해 .csv 파일을 읽어들여 DataSheet 구조체에 담아 저장
 	DATA->LoadSheetFile("sample.csv"); 
