@@ -11,32 +11,37 @@
 ## Example
 - 데이터 파일 로딩 및 저장 예시
 ```c++
-    // 데이터들이 저장되어 있는 폴더 지정
-    DATA->Init("D:/Data"); 
+// 데이터들이 저장되어 있는 폴더 지정
+	DATA->Init("D:/Data");
 
-    // 파일명을 통해 .csv 파일을 읽어들여 DataSheet 구조체에 담아 저장
-	DATA->LoadSheetFile("sample.csv"); 
+	// 파일명을 통해 .csv 파일을 읽어들여 DataSheet 구조체에 담아 저장
+	DATA->LoadSheetFile("sample.csv");
 
-    // 데이터 시트를 통해 카테고리를 추가하거나, 아이템을 추가할 수 있다.
+	// 데이터 시트를 통해 카테고리를 추가하거나, 아이템을 추가할 수 있다.
 	auto sheet = DATA->LoadSheet("sample.csv");
-	sheet->AddCategory("HP");
-	sheet->AddCategory("MP", "20");
-	sheet->AddItem("Bow");
-	
-    // 데이터 시트에서 아이템을 불러와 데이터에 접근할 수있다.
-        
-	auto item = sheet->LoadItem("Bomb");
-	item->GetValue("Speed");
-	item->SetValue("Damage", "2000");
-	
-	// 주의사항
-        // - 아이템을 만들면 같이 생성되는 Name의 경우 DataItem의 SetValue 메소드가 아닌 
-        //   DataSheet의 SetItemName를 사용해 변경한다.
-	sheet->SetItemName("Bomb", "Knife");
+	if (sheet)
+	{
+		sheet->AddCategory("HP");
+		sheet->AddCategory("MP", "20");
+		sheet->AddItem("Bow");
 
-   // 데이터 시트를 파일로써 저장한다.
+		// 데이터 시트에서 아이템을 불러와 데이터에 접근할 수있다.
+		auto item = sheet->LoadItem("Bomb");
+		if (item)
+		{
+			item->GetValue("Speed");
+			item->SetValue("Damage", "2000");
+		}
+
+		// 주의사항
+			// - 아이템을 만들면 같이 생성되는 Name의 경우 DataItem의 SetValue 메소드가 아닌 
+			//   DataSheet의 SetItemName를 사용해 변경한다.
+		sheet->SetItemName("Bomb", "Knife");
+
+	}
+	// 데이터 시트를 파일로써 저장한다.
 	DATA->SaveSheetFile("sample.csv");
-	
+
 	// 모든 시트를 저장한다. (DATA->Release시에도 자동으로 실행된다.)
 	DATA->SaveAll();
 ```
