@@ -57,7 +57,7 @@ void RenderSystem::PlayAnimation(Skeleton& skeleton, Animation& animation)
 	device_context->VSSetConstantBuffers(2, 1, cb_skeleton.buffer.GetAddressOf());
 }
 ```
-**현재 애니메이션 = 바인드 포즈 * 애니메이션 벡터[현재 프레임]**
+**현재 애니메이션 = 바인드 포즈 * 애니메이션 벡터[현재 프레임]**  
 모든 바인드 포즈마다 이 작업을 수행하며 상수 버퍼에는 역행렬로 넘겨줍니다.
 이후 정점 쉐이더에서 정점 정보에 포함된 Index, Weight 값으로 상수 버퍼로 들어온 애니메이션 행렬과 월드 행렬이   
 곱해지면서 애니메이션이 재생됩니다.
